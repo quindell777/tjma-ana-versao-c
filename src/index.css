@@ -1,46 +1,42 @@
 /*
- * Steep — "serif analytics on warm paper"
- * Tokens de design.md. Signifier → Source Serif 4, Sohne → Inter (variável, permite 430/450/480).
+ * Sistema ANA — Versão C: Acolhida — bordô e rosado, serifa de display, formas bem arredondadas.
  */
-@import '@fontsource/source-serif-4/400.css';
-@import '@fontsource/source-serif-4/400-italic.css';
-@import '@fontsource-variable/inter';
+@import '@fontsource/dm-serif-display/400.css';
+@import '@fontsource/dm-serif-display/400-italic.css';
+@import '@fontsource-variable/dm-sans';
 @import 'tailwindcss';
 
 @theme static {
-  /* Neutros — amostrados das telas originais (texto #252e36, fundo #f0f1f5, linhas #e5e7e9) */
-  --color-ink-black: #222b33;
-  --color-paper-white: #ffffff;
-  --color-mist-gray: #eef0f3;
-  --color-fog-white: #f7f8fa;
-  --color-slate-gray: #6f7884;
-  --color-ash-gray: #959ba5;
-  --color-smoke-gray: #a5abb4;
-  --color-hairline: #e5e7e9;
+  /* Neutros desta versão */
+  --color-ink-black: #2b1a20;
+  --color-paper-white: #fffdfc;
+  --color-mist-gray: #f5ecea;
+  --color-fog-white: #fbf6f5;
+  --color-slate-gray: #7a6a6e;
+  --color-ash-gray: #a09196;
+  --color-smoke-gray: #b6a9ad;
+  --color-hairline: #eee1de;
 
-  /* Marca ANA — azul institucional amostrado: barra #1d84c5, avatar/WhatsApp #1a8ad5, números #1e6b9a */
-  --color-brand-50: #edf5fc;
-  --color-brand-100: #dbeaf7;
-  --color-brand-200: #b7d6ef;
-  --color-brand-300: #86bde4;
-  --color-brand-400: #4ea3db;
-  --color-brand-500: #1a8ad5;
-  --color-brand-600: #1d84c5;
-  --color-brand-700: #1e6b9a;
-  --color-brand-800: #1a5a80;
-  --color-brand-900: #133f5c;
+  /* Cor principal desta versão (escala 50–900) */
+  --color-brand-50: #fbf0f3;
+  --color-brand-100: #f6dde4;
+  --color-brand-200: #edbccb;
+  --color-brand-300: #df90a8;
+  --color-brand-400: #cb5f80;
+  --color-brand-500: #b03a60;
+  --color-brand-600: #962a4d;
+  --color-brand-700: #7c213f;
+  --color-brand-800: #641a33;
+  --color-brand-900: #451224;
 
-  /*
-   * Azuis harmônicos (análogos ao azul da marca) — substituem o antigo laranja.
-   * sky = azul-céu claro, indigo = azul-violeta; ambos validados com o azul profundo para daltonismo.
-   */
-  --color-sky-50: #eef8fe;
-  --color-sky-100: #d8effc;
-  --color-sky-400: #4cb3e8;
-  --color-sky-600: #1f8fc9;
-  --color-indigo-50: #f1f0fd;
-  --color-indigo-400: #6d5fdc;
-  --color-indigo-700: #3f35a8;
+  /* Cores de apoio: sky = secundária, indigo = terciária (validadas para daltonismo nos gráficos). */
+  --color-sky-50: #e7f7f5;
+  --color-sky-100: #c7ece7;
+  --color-sky-400: #0a9e8e;
+  --color-sky-600: #087d71;
+  --color-indigo-50: #f5effa;
+  --color-indigo-400: #9a64c4;
+  --color-indigo-700: #6c3d94;
 
   /* Estado — verde dos indicadores "Ativo" (#1aa04f) */
   --color-success: #1aa04f;
@@ -48,8 +44,8 @@
   --color-success-700: #137a3c;
 
   /* Superfícies do app */
-  --color-canvas: #f0f1f5;
-  --color-line: #e5e7e9;
+  --color-canvas: #f7efed;
+  --color-line: #eee1de;
 
   /* Tokens semânticos do shadcn → paleta ANA (componentes do registro @spell usam estes nomes) */
   --color-background: var(--color-paper-white);
@@ -67,8 +63,9 @@
   --color-ring: var(--color-brand-500);
 
   /* Famílias */
-  --font-serif: 'Signifier', 'Source Serif 4', 'Tiempos Headline', ui-serif, Georgia, serif;
-  --font-sans: 'Sohne', 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'DM Serif Display', ui-serif, Georgia, serif;
+  --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
   /* Escala tipográfica */
   --text-caption: 15px;
@@ -98,24 +95,27 @@
   --font-weight-w480: 480;
 
   /* Raios */
-  --radius-image: 12px;
-  --radius-input: 16px;
-  --radius-card-sm: 16px;
-  --radius-card-elevated: 20px;
-  --radius-card: 24px;
+  --radius-image: 18px;
+  --radius-input: 24px;
+  --radius-card-sm: 20px;
+  --radius-card-elevated: 26px;
+  --radius-card: 32px;
 
   /*
    * Sombras em cores RELATIVAS: derivadas da própria paleta com `oklch(from …)`.
    * A sombra neutra vem do azul-escuro da marca (brand-900), não do preto — fica "da mesma família"
    * da interface. As sombras coloridas (brand / brand-soft) acompanham o elemento que as projeta.
    */
-  --shadow-hairline: 0 0 0 1px oklch(from var(--color-brand-900) l c h / 0.07);
-  --shadow-popover: 0 0 0 1px oklch(from var(--color-brand-900) l c h / 0.07), 0 4px 24px 0 oklch(from var(--color-brand-900) l c h / 0.1);
-  --shadow-modal: 0 0 0 1px oklch(from var(--color-brand-900) l c h / 0.07), 0 12px 40px 0 oklch(from var(--color-brand-900) l c h / 0.14);
-  --shadow-artifact: 0 0 0 1px oklch(from var(--color-brand-900) l c h / 0.06), 0 20px 25px -5px oklch(from var(--color-brand-900) l c h / 0.12), 0 8px 10px -6px oklch(from var(--color-brand-900) l c h / 0.1);
-  --shadow-brand: 0 1px 2px 0 oklch(from var(--color-brand-700) l c h / 0.3), 0 6px 16px -6px oklch(from var(--color-brand-500) l c h / 0.55);
-  --shadow-brand-soft: 0 1px 2px 0 oklch(from var(--color-brand-700) l c h / 0.1), 0 12px 32px -12px oklch(from var(--color-brand-500) l c h / 0.4);
-  --shadow-avatar: 0 0 0 2px var(--color-paper-white), 0 2px 8px -2px oklch(from var(--color-brand-700) l c h / 0.5);
+  --shadow-hairline: 0 0 0 1px oklch(from var(--color-brand-900) l c h / 0.06);
+  --shadow-popover: 0 0 0 1px oklch(from var(--color-brand-900) l c h / 0.05), 0 10px 30px -8px oklch(from var(--color-brand-700) l c h / 0.2);
+  --shadow-modal: 0 24px 60px -12px oklch(from var(--color-brand-800) l c h / 0.3);
+  --shadow-artifact: 0 18px 40px -10px oklch(from var(--color-brand-700) l c h / 0.22);
+  --shadow-brand: 0 8px 20px -6px oklch(from var(--color-brand-500) l c h / 0.55);
+  --shadow-brand-soft: 0 14px 36px -14px oklch(from var(--color-brand-500) l c h / 0.45);
+  --shadow-avatar: 0 0 0 3px var(--color-paper-white), 0 4px 12px -2px oklch(from var(--color-brand-700) l c h / 0.4);
+
+  /* Matiz dos avatares gerados */
+  --avatar-hue: 355;
 
   /* Layout */
   --container-page: 1200px;
@@ -152,3 +152,8 @@
     outline-offset: 2px;
   }
 }
+
+/* ---------- Identidade desta versão ---------- */
+/* Serifa de display: ênfase em itálico na cor da marca. */
+h1, h2, .font-serif { letter-spacing: -0.01em; }
+h1 em, h2 em, .font-serif em { color: var(--color-brand-600); }

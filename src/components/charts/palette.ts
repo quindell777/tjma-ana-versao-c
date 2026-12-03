@@ -6,29 +6,28 @@
  * O azul-céu fica < 3:1 de contraste → todo gráfico tem legenda/rótulos + visão em tabela.
  */
 export const series = {
-  blue: '#1d6fb8',
-  sky: '#4cb3e8',
-  indigo: '#6d5fdc',
+  blue: '#962a4d',
+  sky: '#0a9e8e',
+  indigo: '#9a64c4',
 } as const
 
 /** Rampa sequencial (azul, claro → escuro). */
 export const blueRamp = [
-  '#cce3fd', '#b6d5f8', '#9dc8f7', '#84b9f3', '#6aabf1', '#519ced', '#338ced',
-  '#257de0', '#2370cd', '#1b64be', '#1757ac', '#0f4a96', '#0e3d7e',
+  '#f6dde4', '#f0c7d3', '#e8adbf', '#df90a8', '#d26f8d', '#c25375', '#b03a60', '#9f2f53', '#8d2748', '#7c213f', '#6c1c37', '#5a172e', '#451224',
 ]
 
 /** Passos ordinais (funil): o mais claro ainda passa 2:1 contra o branco. */
-export const ordinalBlue = ['#84b9f3', '#338ced', '#1b64be', '#0e3d7e']
+export const ordinalBlue = ['#df90a8', '#b03a60', '#7c213f', '#451224']
 
 export const status = {
   good: '#1aa04f',
   /** Atenção em azul-céu (sem laranja/amarelo na interface) — distinto do verde e do vermelho. */
-  warning: '#4cb3e8',
+  warning: '#0a9e8e',
   critical: '#dc3c3d',
 } as const
 
 export const ink = {
-  primary: '#222b33',
+  primary: '#2b1a20',
   secondary: '#5f6873',
   grid: '#ececec',
   baseline: '#c2c2c2',
@@ -37,7 +36,7 @@ export const ink = {
   neutral: '#b7bac2',
   deEmphasis: '#c4c7ce',
   /** Linha do gráfico no cartão de destaque (azul-escuro da marca). */
-  hero: '#1e6b9a',
+  hero: '#7c213f',
 }
 
 export function sequential(v: number, max: number) {
