@@ -157,3 +157,13 @@
 /* Serifa de display: ênfase em itálico na cor da marca. */
 h1, h2, .font-serif { letter-spacing: -0.01em; }
 h1 em, h2 em, .font-serif em { color: var(--color-brand-600); }
+
+/* Animações da marca (sem 3D) */
+@keyframes ana-float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+@keyframes ana-spin { to { transform: rotate(360deg) } }
+@keyframes ana-glow { 0%, 100% { opacity: 0.55; transform: scale(0.96) } 50% { opacity: 1; transform: scale(1.04) } }
+@media (prefers-reduced-motion: no-preference) {
+  .ana-float { animation: ana-float 6s ease-in-out infinite; }
+  .ana-spin { animation: ana-spin 1.4s linear infinite; }
+  .ana-glow { animation: ana-glow 1.6s ease-in-out infinite; }
+}

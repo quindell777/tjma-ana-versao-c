@@ -2,7 +2,7 @@ import { BarChart3, BookOpen, Grid2x2, House, LogOut, MessageCircle, X } from 'l
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { FallbackAvatar } from '@/components/spell'
-import { AnaMark } from '@/components/three/AnaMark'
+import { Logo } from '@/components/brand/AnaMark'
 import { cn } from '@/lib/cn'
 import { currentUser, mainNav } from '@/data/navigation'
 
@@ -58,8 +58,7 @@ export function ShellConversa() {
       />
       <header className="relative z-20 flex h-16 shrink-0 items-center justify-between px-6">
         <Link to={`${BASE}/inicio`} className="flex items-center gap-2">
-          <AnaMark size={28} />
-          <span className="font-serif text-[19px]">Sistema <em>ANA</em></span>
+          <Logo size={30} />
         </Link>
         <div className="flex items-center gap-3">
           <span className="hidden h-8 items-center gap-2 rounded-full bg-paper-white/80 px-3 text-sm text-success-700 shadow-hairline sm:flex">

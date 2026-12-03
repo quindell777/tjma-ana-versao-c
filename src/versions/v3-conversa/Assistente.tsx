@@ -1,7 +1,7 @@
 import { History, Plus, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { BlurReveal } from '@/components/spell'
-import { AnaPresence } from '@/components/three/AnaPresence'
+import { AnaPresence } from '@/components/brand/AnaPresence'
 import { cn } from '@/lib/cn'
 import { formatTokens } from '@/data/conversations'
 import { ChatComposer } from '@/pages/assistente/ChatComposer'
